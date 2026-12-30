@@ -1,0 +1,1129 @@
+:root {
+  /* Core Surfaces */
+  --bg-page: #f8f7fb;             /* Subtle cool plum-tinted off-white */
+  --surface-card: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(91, 33, 182, 0.14);
+
+  /* Typography */
+  --text-primary: #221933;        /* Gradient Stop 0%: Deep Midnight Plum */
+  --text-secondary: #4a3f5c;      /* Softened plum-slate for body copy */
+  --text-muted: #766a8a;
+
+  /* Intro Gradient Key Accents */
+  --brand-plum: #221933;          /* 0% */
+  --brand-violet: #5b21b6;        /* 30% */
+  --brand-magenta: #db2777;       /* 65% */
+  --brand-crimson: #ff2a6d;       /* 100% */
+
+  /* Signature Brand Gradient */
+  --brand-gradient: linear-gradient(
+    90deg,
+    #221933 0%,
+    #5b21b6 32%,
+    #db2777 68%,
+    #ff2a6d 100%
+  );
+  --brand-gradient-soft: linear-gradient(
+    135deg,
+    rgba(91, 33, 182, 0.08) 0%,
+    rgba(219, 39, 119, 0.08) 50%,
+    rgba(255, 42, 109, 0.08) 100%
+  );
+
+  /* Borders & Interactive States */
+  --border-subtle: #e6e1ef;
+  --border-accent: rgba(219, 39, 119, 0.45);
+  --shadow-tint: rgba(34, 25, 51, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", "Pretendard", -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: rgba(219, 39, 119, 0.18);
+  color: var(--brand-plum);
+}
+
+/* =========================================
+   1. PORTFOLIO SHELL & AMBIENT ACCENT
+   ========================================= */
+.portfolio-shell {
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Update .portfolio-main to act as the positioning boundary */
+.portfolio-main {
+  position: relative;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+/* =========================================
+   2. LANGUAGE SELECTION MODAL
+   ========================================= */
+.lang-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: var(--bg-page);
+}
+
+.lang-modal-card {
+  width: 100%;
+  max-width: 24rem;
+  padding: 2rem;
+  border-radius: 1rem;
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 25px 50px -12px var(--shadow-tint);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle top gradient accent bar on modal */
+.lang-modal-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--brand-gradient);
+}
+
+.lang-modal-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.lang-modal-subtitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.lang-modal-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.lang-btn {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(34, 25, 51, 0.04);
+}
+
+.lang-btn:active {
+  transform: scale(0.98);
+}
+
+.lang-btn-secondary {
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.lang-btn-secondary:hover {
+  border-color: var(--brand-magenta);
+  color: var(--brand-magenta);
+  background: var(--brand-gradient-soft);
+  box-shadow: 0 6px 16px -4px rgba(219, 39, 119, 0.16);
+}
+
+/* =========================================
+   3. INTRO OVERLAY & ANIMATED LOGO
+   ========================================= */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-page);
+}
+
+.animated-intro-svg {
+  width: 320px;
+  height: auto;
+  overflow: visible;
+}
+
+@media (min-width: 768px) {
+  .animated-intro-svg {
+    width: 420px;
+  }
+}
+
+/* =========================================
+   4. NAVBAR (Sticky Top Header)
+   ========================================= */
+.portfolio-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  width: 100%;
+  background-color: rgba(248, 247, 251, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(230, 225, 239, 0.7);
+}
+
+.navbar-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.15rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.navbar-brand-text {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.navbar-brand-placeholder {
+  height: 2rem;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.navbar-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.navbar-link:hover {
+  color: var(--brand-magenta);
+}
+
+.navbar-lang-toggle {
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.5rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navbar-lang-toggle:hover {
+  border-color: var(--brand-violet);
+  color: var(--brand-violet);
+  background: var(--brand-gradient-soft);
+}
+
+/* =========================================
+   5. HERO & REUSABLE PORTFOLIO UTILITIES
+   ========================================= */
+.hero-section {
+  padding: 4rem 0;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: var(--brand-gradient-soft);
+  color: var(--brand-violet);
+  border: 1px solid rgba(91, 33, 182, 0.16);
+  margin-bottom: 1.25rem;
+}
+
+.hero-title {
+  font-size: clamp(2.25rem, 5vw, 3.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 42rem;
+  margin-bottom: 2rem;
+}
+
+.btn-gradient {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 0.75rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--brand-gradient);
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -6px rgba(219, 39, 119, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -6px rgba(219, 39, 119, 0.45);
+}
+
+/* =========================================
+   6. PROJECTS CAROUSEL
+   ========================================= */
+.projects-section {
+  scroll-margin-top: 5.5rem;
+  padding: 3rem 0 5rem;
+}
+
+.projects-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.carousel-counter {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stage: Left Arrow | Draggable Project Card | Right Arrow */
+.carousel-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.carousel-side-btn {
+  display: none;
+  position: relative;
+  top: 330px; /* Exact bottom edge of .project-hero-banner on desktop */
+  transform: translateY(-50%);
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px -6px var(--shadow-tint);
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease,
+    transform 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .carousel-side-btn {
+    display: inline-flex;
+  }
+}
+
+.carousel-side-btn:hover {
+  border-color: var(--brand-magenta);
+  color: var(--brand-magenta);
+  background: var(--brand-gradient-soft);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.carousel-side-btn:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.carousel-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 1.25rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -15px var(--shadow-tint);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.project-card:active {
+  cursor: grabbing;
+}
+
+/* Row 1: Full-width Screenshot Hero Banner with Overlaid Title & Date */
+.project-hero-banner {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 768px) {
+  .project-hero-banner {
+    height: 330px;
+  }
+}
+
+.project-screenshot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+/* Dark bottom gradient scrim so overlaid title & date stay crisp on light screenshots */
+.project-banner-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem 1.75rem;
+  background: linear-gradient(
+    to top,
+    rgba(20, 14, 34, 0.88) 0%,
+    rgba(20, 14, 34, 0.48) 45%,
+    rgba(20, 14, 34, 0.05) 100%
+  );
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .project-banner-scrim {
+    padding: 1.85rem 2.25rem;
+  }
+}
+
+.project-banner-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.project-banner-date {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.project-banner-latest {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.6rem;
+  border-radius: 9999px;
+  background: var(--brand-gradient);
+  color: #ffffff;
+}
+
+.project-banner-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.project-banner-link-area {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+/* Row 2: Description / Contribution Toggle & Details */
+.project-body {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .project-body {
+    padding: 2rem 2.25rem;
+  }
+}
+
+.project-toggle-bar {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-self: flex-start;
+  padding: 0.3rem;
+  border-radius: 0.85rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  gap: 0.25rem;
+}
+
+.project-toggle-btn {
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 0.825rem;
+  font-weight: 700;
+  padding: 0.5rem 1.15rem;
+  border-radius: 0.65rem;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.project-toggle-btn:hover {
+  color: var(--text-primary);
+}
+
+.project-toggle-btn.active {
+  background: var(--brand-gradient);
+  color: #ffffff;
+  box-shadow: 0 4px 12px -2px rgba(219, 39, 119, 0.35);
+}
+
+.project-tab-panel {
+  min-height: 4.75rem;
+}
+
+.project-description {
+  font-size: 0.985rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.project-bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.project-tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.project-tech-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.32rem 0.75rem;
+  border-radius: 9999px;
+  background: var(--brand-gradient-soft);
+  color: var(--brand-violet);
+  border: 1px solid rgba(91, 33, 182, 0.16);
+}
+
+.project-visit-btn {
+  flex-shrink: 0;
+}
+
+.project-screenshot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.project-fallback-card {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #ffffff;
+}
+
+.project-fallback-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  margin-bottom: 0.85rem;
+}
+
+.project-fallback-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.project-preview-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    to top,
+    rgba(34, 25, 51, 0.14) 0%,
+    transparent 35%
+  );
+  transition: background 0.2s ease;
+}
+
+.project-preview-overlay:hover {
+  background: rgba(91, 33, 182, 0.08);
+}
+
+.project-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.project-date {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.project-latest-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  background: var(--brand-gradient-soft);
+  color: var(--brand-magenta);
+  border: 1px solid rgba(219, 39, 119, 0.22);
+}
+
+.project-title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.project-tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.75rem;
+}
+
+.project-tech-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.32rem 0.75rem;
+  border-radius: 9999px;
+  background: var(--brand-gradient-soft);
+  color: var(--brand-violet);
+  border: 1px solid rgba(91, 33, 182, 0.16);
+}
+
+.project-footer {
+  margin-top: auto;
+}
+
+/* Bottom Dots & Compact Mobile Arrows */
+.carousel-bottom-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.carousel-mobile-btn {
+  display: inline-flex;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .carousel-mobile-btn {
+    display: none;
+  }
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.carousel-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  border: none;
+  background-color: var(--border-subtle);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.carousel-dot.active {
+  width: 1.75rem;
+  background: var(--brand-gradient);
+}
+
+/* =========================================
+   7. SECTION CARDS, HOLES & SCROLL-LIT BORDERS
+   ========================================= */
+.portfolio-sections-stack {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.portfolio-section {
+  scroll-margin-top: 5.5rem;
+}
+
+.section-card {
+  --hole-x: 28px;
+  --hole-y: 28px;
+
+  position: relative;
+  background-color: var(--surface-card);
+  border-radius: 1.5rem;
+  padding: 2.75rem 3.25rem;
+  box-shadow: 0 20px 45px -16px var(--shadow-tint);
+
+  /* Tight 7.5px circular cutout matching the exact dot radius */
+  -webkit-mask-image: radial-gradient(
+    circle 7.5px at var(--hole-x) var(--hole-y),
+    transparent 7px,
+    #000 8px
+  );
+  mask-image: radial-gradient(
+    circle 7.5px at var(--hole-x) var(--hole-y),
+    transparent 7px,
+    #000 8px
+  );
+}
+
+@media (max-width: 680px) {
+  .section-card {
+    padding: 2.25rem 2.25rem;
+  }
+}
+
+/* Continuous global gradient border (top layer clips at --border-fill-y; bottom layer is subtle border) */
+.section-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background:
+    /* Layer 1: Lit gradient masked vertically up to --border-fill-y */
+    linear-gradient(
+      to bottom,
+      #000 0px,
+      #000 var(--border-fill-y),
+      transparent calc(var(--border-fill-y) + 1px)
+    ),
+    /* Layer 2: Global continuous gradient aligned with ScrollBackground.jsx */
+    linear-gradient(
+      to bottom,
+      #221933 calc(0px - var(--card-offset-y)),
+      #5b21b6 calc(var(--total-path-height) * 0.35 - var(--card-offset-y)),
+      #db2777 calc(var(--total-path-height) * 0.7 - var(--card-offset-y)),
+      #ff2a6d calc(var(--total-path-height) - var(--card-offset-y))
+    ),
+    /* Layer 3: Unlit base border */
+    var(--border-subtle);
+  background-blend-mode: destination-in, normal, normal;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Hole Coordinates matching ScrollBackground.jsx */
+.hole-top-left {
+  --hole-x: 28px;
+  --hole-y: 28px;
+  --glow-color: #221933;
+}
+
+.hole-center-right {
+  --hole-x: calc(100% - 28px);
+  --hole-y: 50%;
+  --glow-color: #5b21b6;
+}
+
+.hole-center-left {
+  --hole-x: 28px;
+  --hole-y: 50%;
+  --glow-color: #db2777;
+}
+
+.hole-bottom-right {
+  --hole-x: calc(100% - 28px);
+  --hole-y: calc(100% - 28px);
+  --glow-color: #ff2a6d;
+}
+
+/* =========================================
+   8. ABOUT / INTRODUCTION CONTENT
+   ========================================= */
+.hero-tagline {
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  font-weight: 700;
+  color: var(--brand-violet);
+  margin-bottom: 1.5rem;
+}
+
+.about-bio-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 48rem;
+  margin-bottom: 2rem;
+}
+
+.about-bio-text {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 1.4rem;
+  border-radius: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--brand-magenta);
+  color: var(--brand-magenta);
+  background: var(--brand-gradient-soft);
+}
+
+/* =========================================
+   9. SKILLS CONTENT
+   ========================================= */
+.section-header-block {
+  margin-bottom: 1.75rem;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-top: 0.4rem;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 680px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.skill-subcard {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  padding: 1.35rem 1.5rem;
+}
+
+.skill-category-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.9rem;
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.skill-pill {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.65rem;
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  border: 1px solid rgba(91, 33, 182, 0.16);
+}
+
+/* =========================================
+   10. CONTACT & ZIGZAG LAYER
+   ========================================= */
+.contact-subtitle {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 38rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.contact-links-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 680px) {
+  .contact-links-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.contact-item-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: 0.9rem;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.contact-item-link:hover {
+  border-color: var(--brand-magenta);
+  background: var(--brand-gradient-soft);
+}
+
+.contact-item-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.contact-item-value {
+  font-size: 0.975rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.contact-external-arrow {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brand-magenta);
+}
+
+.portfolio-footer {
+  text-align: center;
+  padding: 2.5rem 0 2rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.zigzag-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.zigzag-svg {
+  display: block;
+  overflow: visible;
+}
+
+/* =========================================
+   COLOR-CODED TECH CATEGORY PILLS (High Contrast)
+   ========================================= */
+.skill-category-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.9rem;
+}
+
+.category-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+/* 1. Frontend — Crisp Sky Blue */
+.dot-frontend {
+  background-color: #0284c7;
+}
+.pill-frontend {
+  background-color: rgba(2, 132, 199, 0.1);
+  color: #0369a1;
+  border: 1px solid rgba(2, 132, 199, 0.28);
+}
+
+/* 2. Backend & Database — Pure Emerald Green (No blue undertone) */
+.dot-backend {
+  background-color: #16a34a;
+}
+.pill-backend {
+  background-color: rgba(22, 163, 74, 0.1);
+  color: #15803d;
+  border: 1px solid rgba(22, 163, 74, 0.28);
+}
+
+/* 3. AI & Data Science — Electric Violet */
+.dot-ai {
+  background-color: #7c3aed;
+}
+.pill-ai {
+  background-color: rgba(124, 58, 237, 0.1);
+  color: #6d28d9;
+  border: 1px solid rgba(124, 58, 237, 0.28);
+}
+
+/* 4. DevOps, Tools & Design — Coral Crimson */
+.dot-devops {
+  background-color: #e11d48;
+}
+.pill-devops {
+  background-color: rgba(225, 29, 72, 0.1);
+  color: #be123c;
+  border: 1px solid rgba(225, 29, 72, 0.28);
+}

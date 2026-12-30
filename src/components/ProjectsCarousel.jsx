@@ -9,7 +9,7 @@ const PROJECTS = [
     titleEn: "goodvibe",
     titleKo: "굿바이브",
     url: "https://goodvibe-frontend.vercel.app/",
-    image: "/images/goodvibe-sample.png",
+    image: `${import.meta.env.BASE_URL}images/goodvibe-sample.png`,
     tech: [
       "React",
       "Vite",
@@ -38,7 +38,7 @@ const PROJECTS = [
     titleEn: "Ring Ring",
     titleKo: "Ring Ring",
     url: "https://notsumin-ringring.streamlit.app/",
-    image: "/images/ringring-sample.png",
+    image: `${import.meta.env.BASE_URL}images/ringring-sample.png`,
     tech: [
       "Streamlit",
       "Python",
@@ -67,7 +67,7 @@ const PROJECTS = [
     titleEn: "Bugwu Movie",
     titleKo: "부귀영화",
     url: "https://bugwu-movie.onrender.com/",
-    image: "/images/bugwumovie-sample.png",
+    image: `${import.meta.env.BASE_URL}images/bugwumovie-sample.png`,
     tech: [
       "HTML",
       "CSS",
@@ -98,7 +98,7 @@ const PROJECTS = [
     titleEn: "OpenAPI Bookstore",
     titleKo: "OpenAPI 서점",
     url: "https://notsumin.github.io/bookstore_2608/",
-    image: "/images/bookstore-sample.png",
+    image: `${import.meta.env.BASE_URL}images/bookstore-sample.png`,
     tech: ["HTML", "CSS", "JavaScript", "AJAX"],
     dateEn: "2026.08 ~ 2026.09",
     dateKo: "2026.08 ~ 2026.09",

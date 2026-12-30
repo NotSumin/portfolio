@@ -197,20 +197,33 @@ body {
 }
 
 /* =========================================
-   4. NAVBAR (Sticky Top Header)
+   4. NAVBAR (Sticky Top Header — Production-Safe Blur)
    ========================================= */
 .portfolio-navbar {
   position: sticky;
   top: 0;
   z-index: 30;
   width: 100%;
-  background-color: rgba(248, 247, 251, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background-color: transparent;
   border-bottom: 1px solid rgba(230, 225, 239, 0.7);
 }
 
+/* Dedicated frosted-glass layer so backdrop-filter works reliably over masked cards */
+.portfolio-navbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgba(248, 247, 251, 0.75);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
 .navbar-inner {
+  position: relative;
+  z-index: 1;
   max-width: 72rem;
   margin: 0 auto;
   padding: 1.15rem 2rem;

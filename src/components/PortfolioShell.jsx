@@ -17,6 +17,28 @@ function PortfolioShellInner({ children }) {
   };
 
   useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
+    const basePath = import.meta.env.BASE_URL || "/";
+    const normalizedBase = basePath.endsWith("/") ? basePath : `${basePath}/`;
+    const currentPath = window.location.pathname.endsWith("/")
+      ? window.location.pathname
+      : `${window.location.pathname}/`;
+
+    if (
+      currentPath !== normalizedBase ||
+      window.location.hash ||
+      window.location.search
+    ) {
+      window.history.replaceState(null, "", normalizedBase);
+    }
+
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
     const isLocked = stage !== "ready";
     document.body.style.overflow = isLocked ? "hidden" : "";
     document.documentElement.style.overflow = isLocked ? "hidden" : "";

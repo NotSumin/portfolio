@@ -5,21 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sumin Jo — Portfolio</title>
 
-    <!-- Non-blocking font loading so the page renders immediately -->
+    <!-- Instant inline SVG favicon (prevents 404 lookup for /favicon.ico) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%235b21b6'/></svg>"
+    />
+
     <link rel="preconnect" href="https://googleapis.com" />
     <link rel="preconnect" href="https://gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://googleapis.com"
-      media="print"
-      onload="this.media='all'"
-    />
-    <link
-      rel="stylesheet"
-      href="https://jsdelivr.net"
-      media="print"
-      onload="this.media='all'"
-    />
+    <link rel="preconnect" href="https://jsdelivr.net" crossorigin />
+
+    <!-- Load external fonts after initial window.load so the tab spinner stops immediately -->
+    <script>
+      window.addEventListener("load", function () {
+        var fonts = [
+          "https://googleapis.com",
+          "https://jsdelivr.net",
+        ];
+        fonts.forEach(function (href) {
+          var link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = href;
+          document.head.appendChild(link);
+        });
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>

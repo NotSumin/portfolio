@@ -1,5 +1,5 @@
 export const TECH_CATEGORY_MAP = {
-  // Frontend (Violet)
+  // Frontend (Sky Blue)
   React: "frontend",
   Vite: "frontend",
   JavaScript: "frontend",
@@ -10,15 +10,20 @@ export const TECH_CATEGORY_MAP = {
   Streamlit: "frontend",
   AJAX: "frontend",
 
-  // Backend & Database (Midnight Plum)
+  // Backend & Database (Emerald Green)
   Python: "backend",
+  "C#": "backend",
+  PHP: "backend",
   FastAPI: "backend",
   Flask: "backend",
+  Laravel: "backend",
+  "ASP.NET": "backend",
   SQLAlchemy: "backend",
+  MySQL: "backend",
   SQLite: "backend",
   "REST API": "backend",
 
-  // AI & Data Science (Magenta)
+  // AI & Data Science (Electric Violet)
   "OpenAI API": "ai",
   TensorFlow: "ai",
   LightGBM: "ai",
@@ -27,7 +32,7 @@ export const TECH_CATEGORY_MAP = {
   Pandas: "ai",
   Optuna: "ai",
 
-  // DevOps, Tools & Design (Coral-Crimson)
+  // DevOps, Tools & Design (Coral Crimson)
   Docker: "devops",
   Render: "devops",
   "Git & GitHub": "devops",

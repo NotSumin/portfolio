@@ -38,10 +38,10 @@ function EnglishIntroSVG({ className }) {
           x2="355"
           y2="55"
         >
-          <stop offset="0%" stopColor="#221933" />
-          <stop offset="30%" stopColor="#5b21b6" />
-          <stop offset="65%" stopColor="#db2777" />
-          <stop offset="100%" stopColor="#ff2a6d" />
+          <stop offset="0%" stopColor="#0f2942" />
+          <stop offset="35%" stopColor="#0284c7" />
+          <stop offset="70%" stopColor="#0d9488" />
+          <stop offset="100%" stopColor="#16a34a" />
         </linearGradient>
 
         <clipPath id="clip-s">
@@ -234,10 +234,10 @@ function KoreanIntroSVG({ className }) {
           x2="250"
           y2="55"
         >
-          <stop offset="0%" stopColor="#221933" />
-          <stop offset="32%" stopColor="#5b21b6" />
-          <stop offset="68%" stopColor="#db2777" />
-          <stop offset="100%" stopColor="#ff2a6d" />
+          <stop offset="0%" stopColor="#0f2942" />
+          <stop offset="35%" stopColor="#0284c7" />
+          <stop offset="70%" stopColor="#0d9488" />
+          <stop offset="100%" stopColor="#16a34a" />
         </linearGradient>
 
         <clipPath id="clip-ko-jo">

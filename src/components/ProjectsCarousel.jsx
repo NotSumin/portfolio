@@ -45,7 +45,7 @@ const PROJECTS = [
       "Pandas",
       "LightGBM",
       "XGBoost",
-      "scikit-learn",
+      "Scikit-Learn",
       "TensorFlow",
       "Optuna",
       "Folium",

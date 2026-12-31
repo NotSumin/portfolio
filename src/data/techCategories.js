@@ -28,7 +28,7 @@ export const TECH_CATEGORY_MAP = {
   TensorFlow: "ai",
   LightGBM: "ai",
   XGBoost: "ai",
-  "scikit-learn": "ai",
+  "Scikit-Learn": "ai",
   Pandas: "ai",
   Optuna: "ai",
 

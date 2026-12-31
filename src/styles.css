@@ -1,40 +1,41 @@
 :root {
   /* Core Surfaces */
-  --bg-page: #f8f7fb;             /* Subtle cool plum-tinted off-white */
+  --bg-page: #e3f2fd;
+  --bg-subsurface: #f7fbff;
   --surface-card: #ffffff;
-  --glass-bg: rgba(255, 255, 255, 0.86);
-  --glass-border: rgba(91, 33, 182, 0.14);
+  --glass-bg: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(2, 132, 199, 0.22);
 
-  /* Typography */
-  --text-primary: #221933;        /* Gradient Stop 0%: Deep Midnight Plum */
-  --text-secondary: #4a3f5c;      /* Softened plum-slate for body copy */
-  --text-muted: #766a8a;
+  /* Typography — Deep Oceanic Navy-Slate (replaces warm plum) */
+  --text-primary: #0f2942;
+  --text-secondary: #334e68;
+  --text-muted: #627d98;
 
-  /* Intro Gradient Key Accents */
-  --brand-plum: #221933;          /* 0% */
-  --brand-violet: #5b21b6;        /* 30% */
-  --brand-magenta: #db2777;       /* 65% */
-  --brand-crimson: #ff2a6d;       /* 100% */
+  /* Earth & Ocean Gradient Key Accents */
+  --brand-navy: #0f2942;          /* 0% */
+  --brand-ocean: #0284c7;         /* 35% */
+  --brand-teal: #0d9488;          /* 70% */
+  --brand-emerald: #16a34a;       /* 100% */
 
-  /* Signature Brand Gradient */
+  /* Signature Earth-to-Ocean Gradient */
   --brand-gradient: linear-gradient(
     90deg,
-    #221933 0%,
-    #5b21b6 32%,
-    #db2777 68%,
-    #ff2a6d 100%
+    #0f2942 0%,
+    #0284c7 35%,
+    #0d9488 70%,
+    #16a34a 100%
   );
   --brand-gradient-soft: linear-gradient(
     135deg,
-    rgba(91, 33, 182, 0.08) 0%,
-    rgba(219, 39, 119, 0.08) 50%,
-    rgba(255, 42, 109, 0.08) 100%
+    rgba(2, 132, 199, 0.09) 0%,
+    rgba(13, 148, 136, 0.09) 50%,
+    rgba(22, 163, 74, 0.09) 100%
   );
 
-  /* Borders & Interactive States */
-  --border-subtle: #e6e1ef;
-  --border-accent: rgba(219, 39, 119, 0.45);
-  --shadow-tint: rgba(34, 25, 51, 0.12);
+  /* Borders & Cool Elevation Shadow */
+  --border-subtle: #cfe3f2;
+  --border-accent: rgba(2, 132, 199, 0.45);
+  --shadow-tint: rgba(15, 41, 66, 0.13);
 }
 
 *,
@@ -59,16 +60,52 @@ body {
 }
 
 ::selection {
-  background-color: rgba(219, 39, 119, 0.18);
-  color: var(--brand-plum);
+  background-color: rgba(2, 132, 199, 0.18);
+  color: var(--brand-navy);
 }
 
 /* =========================================
    1. PORTFOLIO SHELL & AMBIENT ACCENT
    ========================================= */
+/* Earth-like Ocean Blue, Sage Landmass Patches & Wispy Cloud Glows */
 .portfolio-shell {
   min-height: 100vh;
   background-color: var(--bg-page);
+  background-image:
+    /* Wispy cloud highlights */
+    radial-gradient(
+      ellipse 55% 28% at 18% 12%,
+      rgba(255, 255, 255, 0.72) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 48% 24% at 82% 36%,
+      rgba(255, 255, 255, 0.65) 0%,
+      transparent 65%
+    ),
+    /* Soft coastal emerald-sage landmass glows */
+    radial-gradient(
+      circle at 84% 14%,
+      rgba(167, 243, 208, 0.34) 0%,
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 14% 52%,
+      rgba(134, 239, 172, 0.28) 0%,
+      transparent 46%
+    ),
+    radial-gradient(
+      circle at 80% 82%,
+      rgba(167, 243, 208, 0.32) 0%,
+      transparent 46%
+    ),
+    /* Deepening oceanic cerulean gradient */
+    linear-gradient(
+      180deg,
+      #dcf0ff 0%,
+      #d6ecfc 48%,
+      #dce8fa 100%
+    );
   color: var(--text-primary);
   position: relative;
   overflow-x: clip;
@@ -165,10 +202,10 @@ body {
 }
 
 .lang-btn-secondary:hover {
-  border-color: var(--brand-magenta);
-  color: var(--brand-magenta);
+  border-color: var(--brand-ocean);
+  color: var(--brand-ocean);
   background: var(--brand-gradient-soft);
-  box-shadow: 0 6px 16px -4px rgba(219, 39, 119, 0.16);
+  box-shadow: 0 6px 16px -4px rgba(2, 132, 199, 0.18);
 }
 
 /* =========================================
@@ -205,16 +242,16 @@ body {
   z-index: 30;
   width: 100%;
   background-color: transparent;
-  border-bottom: 1px solid rgba(230, 225, 239, 0.7);
+  border-bottom: 1px solid rgba(2, 132, 199, 0.18);
+  box-shadow: 0 4px 20px -8px rgba(15, 41, 66, 0.12);
 }
 
-/* Dedicated frosted-glass layer so backdrop-filter works reliably over masked cards */
 .portfolio-navbar::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: rgba(248, 247, 251, 0.75);
+  background-color: rgba(255, 255, 255, 0.84);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   transform: translateZ(0);
@@ -263,12 +300,11 @@ body {
 .navbar-link {
   color: var(--text-secondary);
   text-decoration: none;
-  position: relative;
   transition: color 0.2s ease;
 }
 
 .navbar-link:hover {
-  color: var(--brand-magenta);
+  color: var(--brand-ocean);
 }
 
 .navbar-lang-toggle {
@@ -277,7 +313,7 @@ body {
   font-weight: 600;
   padding: 0.3rem 0.7rem;
   border-radius: 0.5rem;
-  background-color: var(--surface-card);
+  background-color: var(--bg-subsurface);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
   cursor: pointer;
@@ -285,8 +321,8 @@ body {
 }
 
 .navbar-lang-toggle:hover {
-  border-color: var(--brand-violet);
-  color: var(--brand-violet);
+  border-color: var(--brand-ocean);
+  color: var(--brand-ocean);
   background: var(--brand-gradient-soft);
 }
 
@@ -304,8 +340,8 @@ body {
   padding: 0.35rem 0.85rem;
   border-radius: 9999px;
   background: var(--brand-gradient-soft);
-  color: var(--brand-violet);
-  border: 1px solid rgba(91, 33, 182, 0.16);
+  color: var(--brand-ocean);
+  border: 1px solid rgba(2, 132, 199, 0.2);
   margin-bottom: 1.25rem;
 }
 
@@ -347,13 +383,13 @@ body {
   border: none;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 10px 24px -6px rgba(219, 39, 119, 0.35);
+  box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.35);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-gradient:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 28px -6px rgba(219, 39, 119, 0.45);
+  box-shadow: 0 14px 28px -6px rgba(13, 148, 136, 0.42);
 }
 
 /* =========================================
@@ -423,10 +459,9 @@ body {
 }
 
 .carousel-side-btn:hover {
-  border-color: var(--brand-magenta);
-  color: var(--brand-magenta);
+  border-color: var(--brand-ocean);
+  color: var(--brand-ocean);
   background: var(--brand-gradient-soft);
-  transform: translateY(-50%) scale(1.06);
 }
 
 .carousel-side-btn:active {
@@ -560,7 +595,7 @@ body {
   align-self: flex-start;
   padding: 0.3rem;
   border-radius: 0.85rem;
-  background-color: var(--bg-page);
+  background-color: var(--bg-subsurface);
   border: 1px solid var(--border-subtle);
   gap: 0.25rem;
 }
@@ -588,7 +623,7 @@ body {
 .project-toggle-btn.active {
   background: var(--brand-gradient);
   color: #ffffff;
-  box-shadow: 0 4px 12px -2px rgba(219, 39, 119, 0.35);
+  box-shadow: 0 4px 12px -2px rgba(2, 132, 199, 0.32);
 }
 
 .project-tab-panel {
@@ -896,7 +931,7 @@ body {
 .hero-tagline {
   font-size: clamp(1.15rem, 2.2vw, 1.4rem);
   font-weight: 700;
-  color: var(--brand-violet);
+  color: var(--brand-teal);
   margin-bottom: 1.5rem;
 }
 
@@ -936,8 +971,8 @@ body {
 }
 
 .btn-outline:hover {
-  border-color: var(--brand-magenta);
-  color: var(--brand-magenta);
+  border-color: var(--brand-ocean);
+  color: var(--brand-ocean);
   background: var(--brand-gradient-soft);
 }
 
@@ -967,7 +1002,7 @@ body {
 }
 
 .skill-subcard {
-  background-color: var(--bg-page);
+  background-color: var(--bg-subsurface);
   border: 1px solid var(--border-subtle);
   border-radius: 1rem;
   padding: 1.35rem 1.5rem;
@@ -1027,14 +1062,15 @@ body {
   gap: 1rem;
   padding: 1.15rem 1.35rem;
   border-radius: 0.9rem;
-  background-color: var(--bg-page);
+  background-color: var(--bg-subsurface);
   border: 1px solid var(--border-subtle);
   text-decoration: none;
   transition: all 0.2s ease;
 }
 
 .contact-item-link:hover {
-  border-color: var(--brand-magenta);
+  border-color: var(--brand-ocean);
+  color: var(--brand-ocean);
   background: var(--brand-gradient-soft);
 }
 
@@ -1058,7 +1094,7 @@ body {
 .contact-external-arrow {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--brand-magenta);
+  color: var(--brand-ocean);
 }
 
 .portfolio-footer {
@@ -1074,6 +1110,7 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: visible;
+  will-change: transform;
 }
 
 .zigzag-svg {

@@ -47,7 +47,7 @@ export const skillGroups = [
     index: '03',
     title: 'AI / Data',
     delay: 2,
-    items: ['Pandas', 'NumPy', 'Scikit-learn', 'XGBoost', 'Optuna', 'OpenAI API'],
+    items: ['Pandas', 'NumPy', 'Scikit-Learn', 'XGBoost', 'Optuna', 'OpenAI API'],
   },
   {
     index: '04',

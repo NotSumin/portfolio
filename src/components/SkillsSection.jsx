@@ -45,7 +45,7 @@ const SKILL_GROUPS = [
       "TensorFlow",
       "LightGBM",
       "XGBoost",
-      "scikit-learn",
+      "Scikit-Learn",
       "Pandas",
       "Optuna",
     ],

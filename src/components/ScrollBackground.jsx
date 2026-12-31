@@ -3,7 +3,7 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useLanguage } from "../context/LanguageContext";
 
 const SECTION_IDS = ["about", "skills", "projects", "contact"];
-const NODE_COLORS = ["#221933", "#5b21b6", "#db2777", "#ff2a6d"];
+const NODE_COLORS = ["#0f2942", "#0284c7", "#0d9488", "#16a34a"];
 
 export default function ScrollBackground({ containerRef }) {
   const { lang } = useLanguage();
@@ -198,11 +198,18 @@ export default function ScrollBackground({ containerRef }) {
             x2="0"
             y2={endClipY}
           >
-            <stop offset="0%" stopColor="#221933" />
-            <stop offset="35%" stopColor="#5b21b6" />
-            <stop offset="70%" stopColor="#db2777" />
-            <stop offset="100%" stopColor="#ff2a6d" />
+            <stop offset="0%" stopColor="#0f2942" />
+            <stop offset="35%" stopColor="#0284c7" />
+            <stop offset="70%" stopColor="#0d9488" />
+            <stop offset="100%" stopColor="#16a34a" />
           </linearGradient>
+
+          {/* Lightweight cloud gradient */}
+          <radialGradient id="soft-cloud-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.65" />
+            <stop offset="60%" stopColor="#ffffff" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+          </radialGradient>
 
           <clipPath id="global-scroll-clip">
             <motion.rect
@@ -213,6 +220,73 @@ export default function ScrollBackground({ containerRef }) {
             />
           </clipPath>
         </defs>
+
+        {/* 0. SUBTLE EARTH TEXTURE: Cartographic grid, soft landmasses & wispy clouds */}
+        <g opacity="0.85">
+          {/* Organic sage-emerald landmass silhouettes */}
+          <path
+            d={`M ${layout.width * 0.72} 60 C ${layout.width * 0.88} 40, ${layout.width * 1.05} 140, ${layout.width * 0.96} 290 C ${layout.width * 0.86} 410, ${layout.width * 0.7} 360, ${layout.width * 0.66} 230 Z`}
+            fill="rgba(167, 243, 208, 0.32)"
+          />
+          <path
+            d={`M -40 ${layout.height * 0.38} C ${layout.width * 0.14} ${layout.height * 0.34}, ${layout.width * 0.28} ${layout.height * 0.44}, ${layout.width * 0.22} ${layout.height * 0.56} C ${layout.width * 0.14} ${layout.height * 0.66}, -20 ${layout.height * 0.62}, -40 ${layout.height * 0.52} Z`}
+            fill="rgba(167, 243, 208, 0.3)"
+          />
+          <path
+            d={`M ${layout.width * 0.68} ${layout.height * 0.74} C ${layout.width * 0.86} ${layout.height * 0.7}, ${layout.width * 1.04} ${layout.height * 0.8}, ${layout.width * 0.95} ${layout.height * 0.92} C ${layout.width * 0.82} ${layout.height * 0.98}, ${layout.width * 0.64} ${layout.height * 0.9}, ${layout.width * 0.68} ${layout.height * 0.74} Z`}
+            fill="rgba(167, 243, 208, 0.3)"
+          />
+
+          {/* Faint latitude & longitude curves */}
+          <path
+            d={`M -120 ${layout.height * 0.22} Q ${layout.width * 0.5} ${layout.height * 0.28}, ${layout.width + 120} ${layout.height * 0.22}`}
+            stroke="rgba(2, 132, 199, 0.12)"
+            strokeWidth="1.5"
+            strokeDasharray="6 8"
+          />
+          <path
+            d={`M -120 ${layout.height * 0.54} Q ${layout.width * 0.5} ${layout.height * 0.6}, ${layout.width + 120} ${layout.height * 0.54}`}
+            stroke="rgba(2, 132, 199, 0.12)"
+            strokeWidth="1.5"
+            strokeDasharray="6 8"
+          />
+          <path
+            d={`M -120 ${layout.height * 0.84} Q ${layout.width * 0.5} ${layout.height * 0.9}, ${layout.width + 120} ${layout.height * 0.84}`}
+            stroke="rgba(2, 132, 199, 0.12)"
+            strokeWidth="1.5"
+            strokeDasharray="6 8"
+          />
+
+          {/* Lightweight wispy cloud wisps */}
+          <ellipse
+            cx={layout.width * 0.22}
+            cy={layout.height * 0.14}
+            rx={240}
+            ry={65}
+            fill="url(#soft-cloud-grad)"
+          />
+          <ellipse
+            cx={layout.width * 0.78}
+            cy={layout.height * 0.32}
+            rx={260}
+            ry={70}
+            fill="url(#soft-cloud-grad)"
+          />
+          <ellipse
+            cx={layout.width * 0.28}
+            cy={layout.height * 0.68}
+            rx={250}
+            ry={68}
+            fill="url(#soft-cloud-grad)"
+          />
+          <ellipse
+            cx={layout.width * 0.75}
+            cy={layout.height * 0.88}
+            rx={230}
+            ry={60}
+            fill="url(#soft-cloud-grad)"
+          />
+        </g>
 
         {/* 1. UNLIT BASE LAYER */}
         {pathD && (
@@ -294,8 +368,8 @@ function ZigzagNodeDot({ x, y, color, isFirst, currentLineY }) {
         cx={x}
         cy={y}
         r="7.5"
-        fill="#f8f7fb"
-        stroke="rgba(91, 33, 182, 0.28)"
+        fill="#dcf0ff"
+        stroke="rgba(91, 33, 182, 0.32)"
         strokeWidth="2.5"
       />
       <motion.circle

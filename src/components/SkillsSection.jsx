@@ -54,7 +54,7 @@ const SKILL_GROUPS = [
     id: "devops",
     categoryEn: "DevOps, Tools & Design",
     categoryKo: "배포, 도구 및 디자인",
-    items: ["Docker", "Render", "Git & GitHub", "Figma", "Folium"],
+    items: ["Docker", "Vercel", "Render", "Git & GitHub", "Folium"],
   },
 ];
 

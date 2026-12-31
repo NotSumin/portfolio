@@ -34,9 +34,9 @@ export const TECH_CATEGORY_MAP = {
 
   // DevOps, Tools & Design (Coral Crimson)
   Docker: "devops",
+  Vercel: "devops",
   Render: "devops",
   "Git & GitHub": "devops",
-  Figma: "devops",
   Folium: "devops",
 };
 

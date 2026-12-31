@@ -97,15 +97,15 @@ const PROJECTS = [
     id: "bookstore",
     titleEn: "OpenAPI Bookstore",
     titleKo: "OpenAPI 서점",
-    url: "https://notsumin.github.io/bookstore_2608/",
+    url: "https://notsumin-bookstore.vercel.app/",
     image: `${import.meta.env.BASE_URL}images/bookstore-sample.png`,
-    tech: ["HTML", "CSS", "JavaScript", "AJAX"],
+    tech: ["HTML", "CSS", "JavaScript", "AJAX", "Vercel"],
     dateEn: "2026.08 ~ 2026.09",
     dateKo: "2026.08 ~ 2026.09",
     descEn:
-      "A responsive, two-page e-book storefront modeled after Ridibooks, built as a solo academic project with vanilla HTML, CSS, and JavaScript. Integrates the Kakao Book Search API to dynamically fetch and display real-time book catalog data.",
+      "A frontend UI clone and API integration demo modeled after Ridibooks, built from scratch with vanilla HTML, CSS, and JavaScript. Replicates the original site's main storefront and book detail page using live catalog data from the Kakao Book Search API.",
     descKo:
-      "개인 학업 프로젝트로 리디북스(Ridibooks) UI를 모티브로 순수 HTML, CSS, JavaScript만으로 구현한 반응형 온라인 서점 웹 애플리케이션입니다. Kakao 도서 검색 API를 연동하여 실시간 도서 데이터를 동적으로 불러오고 탐색할 수 있도록 설계했습니다.",
+      "순수 HTML, CSS, JavaScript만으로 리디북스의 메인 스토어프론트와 도서 상세 페이지를 재현한 프론트엔드 UI 클론 및 API 연동 데모입니다. Kakao 도서 검색 API를 통해 실시간 도서 목록과 상세 정보를 동적으로 표시합니다.",
     contribEn:
       "Built 100% independently from scratch without AI assistance—developing every layer from semantic HTML, custom carousel sliders, and Kakao API integrations to deterministic sub-page rendering.",
     contribKo:

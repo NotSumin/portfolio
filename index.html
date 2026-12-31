@@ -9,19 +9,19 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%230284c7'/></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%230284c7'/></svg>"
     />
 
-    <link rel="preconnect" href="https://googleapis.com" />
-    <link rel="preconnect" href="https://gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
     <!-- Load external fonts after initial window.load so the tab spinner stops immediately -->
     <script>
       window.addEventListener("load", function () {
         var fonts = [
-          "https://googleapis.com",
-          "https://jsdelivr.net",
+          "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+          "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css",
         ];
         fonts.forEach(function (href) {
           var link = document.createElement("link");

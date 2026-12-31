@@ -281,20 +281,33 @@ export default function ProjectsCarousel() {
                   </div>
 
                   <div className="project-tab-panel" role="tabpanel">
-                    <AnimatePresence mode="wait">
-                      <motion.p
-                        key={`${project.id}-${activeTab}`}
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
-                        transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="project-description"
-                      >
-                        {activeTab === "overview"
-                          ? t(project.descEn, project.descKo)
-                          : t(project.contribEn, project.contribKo)}
-                      </motion.p>
-                    </AnimatePresence>
+                    <motion.p
+                      animate={{
+                        opacity: activeTab === "overview" ? 1 : 0,
+                        y: activeTab === "overview" ? 0 : -4,
+                      }}
+                      transition={{ duration: 0.2, ease: "easeOut" }}
+                      aria-hidden={activeTab !== "overview"}
+                      className={`project-description project-tab-layer ${
+                        activeTab === "overview" ? "is-active" : "is-hidden"
+                      }`}
+                    >
+                      {t(project.descEn, project.descKo)}
+                    </motion.p>
+
+                    <motion.p
+                      animate={{
+                        opacity: activeTab === "contrib" ? 1 : 0,
+                        y: activeTab === "contrib" ? 0 : -4,
+                      }}
+                      transition={{ duration: 0.2, ease: "easeOut" }}
+                      aria-hidden={activeTab !== "contrib"}
+                      className={`project-description project-tab-layer ${
+                        activeTab === "contrib" ? "is-active" : "is-hidden"
+                      }`}
+                    >
+                      {t(project.contribEn, project.contribKo)}
+                    </motion.p>
                   </div>
 
                   <div className="project-bottom-bar">

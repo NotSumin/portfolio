@@ -776,7 +776,24 @@ body {
 }
 
 .project-tab-panel {
-  min-height: 4.75rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+.project-tab-layer {
+  grid-area: 1 / 1;
+}
+
+.project-tab-layer.is-active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.project-tab-layer.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
 }
 
 .project-description {

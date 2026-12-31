@@ -19,7 +19,7 @@ export default function ContactSection() {
       <div className="section-card hole-bottom-right">
         <span className="hero-badge">{t("Contact", "연락처")}</span>
         <h2 className="section-title">
-          {t("Please talk to me", "저랑 대화해 주세요")}
+          {t("Please talk to me", "말 좀 걸어주세요")}
         </h2>
 
         <p className="contact-subtitle">

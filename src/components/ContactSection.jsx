@@ -5,7 +5,7 @@ export default function ContactSection() {
   const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
 
-  const placeholderEmail = "notsumminjo@gmail.com";
+  const placeholderEmail = "notsuminjo@gmail.com";
   const githubUrl = "https://github.com/NotSumin";
 
   const handleCopyEmail = () => {
